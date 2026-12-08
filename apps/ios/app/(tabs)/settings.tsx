@@ -88,6 +88,9 @@ export default function SettingsScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: palette.background }]}>
       <ScrollView
+        style={styles.scroll}
+        contentInsetAdjustmentBehavior="never"
+        alwaysBounceVertical
         contentContainerStyle={[
           styles.content,
           { paddingTop: insets.top + 18, paddingBottom: TAB_BAR_INSET + insets.bottom + 24 },
@@ -385,6 +388,7 @@ function ToggleRow({
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  scroll: { flex: 1 },
   content: { paddingHorizontal: 20 },
   section: { marginTop: 28 },
   cardPad: { padding: 14 },

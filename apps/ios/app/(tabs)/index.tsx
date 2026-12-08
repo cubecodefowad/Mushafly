@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   FlatList,
   Pressable,
@@ -13,7 +13,8 @@ import { ArrowRight, Bookmark, Search } from "lucide-react-native";
 import { BrandMark } from "@/components/BrandMark";
 import { SurahRow } from "@/components/SurahRow";
 import { TAB_BAR_INSET } from "@/components/Layout";
-import { SURAH_META, TOTAL_VERSES, getMeta } from "@/data/quran";
+import { SURAH_META, TOTAL_VERSES, getMeta, type SurahMeta } from "@/data/quran";
+import { onTabReselect } from "@/lib/tabEvents";
 import { useSettings } from "@/state/settings";
 import { useReadingState } from "@/state/reading";
 import { fonts } from "@/theme/tokens";
@@ -24,6 +25,15 @@ export default function HomeScreen() {
   const { palette } = useSettings();
   const { lastRead, bookmarks, loaded } = useReadingState();
   const [filter, setFilter] = useState("");
+  const listRef = useRef<FlatList<SurahMeta>>(null);
+
+  useEffect(
+    () =>
+      onTabReselect("index", () => {
+        listRef.current?.scrollToOffset({ offset: 0, animated: true });
+      }),
+    [],
+  );
 
   const surahs = useMemo(() => {
     const needle = filter.trim().toLowerCase();
@@ -174,6 +184,7 @@ export default function HomeScreen() {
   return (
     <View style={[styles.screen, { backgroundColor: palette.background }]}>
       <FlatList
+        ref={listRef}
         data={surahs}
         keyExtractor={(surah) => String(surah.number)}
         renderItem={({ item }) => <SurahRow surah={item} onPress={openSurah} />}

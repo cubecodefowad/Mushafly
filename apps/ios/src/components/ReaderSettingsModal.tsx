@@ -39,7 +39,7 @@ export function ReaderSettingsModal({
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Close settings" />
       <View style={[styles.wrap, { paddingBottom: insets.bottom + 8 }]}>
-        <GlassSurface palette={palette} appearance={appearance} radius={26}>
+        <GlassSurface palette={palette} appearance={appearance} radius={26} style={styles.sheet}>
           <View style={[styles.head, { borderBottomColor: palette.border }]}>
             <View>
               <Text style={[styles.eyebrow, { color: palette.muted }]}>PREFERENCES</Text>
@@ -50,7 +50,12 @@ export function ReaderSettingsModal({
             </Pressable>
           </View>
 
-          <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+          <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={styles.body}
+            showsVerticalScrollIndicator={false}
+            bounces
+          >
             <View style={styles.sliderRow}>
               <View style={styles.sliderText}>
                 <Text style={[styles.rowTitle, { color: palette.text }]}>Arabic size</Text>
@@ -188,7 +193,9 @@ const styles = StyleSheet.create({
     left: 0,
     backgroundColor: "rgba(0,0,0,0.28)",
   },
-  wrap: { position: "absolute", left: 8, right: 8, bottom: 0 },
+  wrap: { position: "absolute", left: 8, right: 8, bottom: 0, maxHeight: "88%" },
+  sheet: { flexShrink: 1 },
+  scroll: { flexGrow: 0, flexShrink: 1 },
   head: {
     flexDirection: "row",
     justifyContent: "space-between",

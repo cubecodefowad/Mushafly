@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Platform, StyleSheet, type StyleProp, type ViewStyle } from "react-native";
 import { BlurView } from "expo-blur";
-import { GlassView, isLiquidGlassAvailable } from "expo-glass-effect";
+import { GlassView, isGlassEffectAPIAvailable } from "expo-glass-effect";
 import type { Appearance, Palette } from "@/theme/tokens";
 
 type Props = {
@@ -12,6 +12,7 @@ type Props = {
   radius?: number;
   intensity?: number;
   clear?: boolean;
+  interactive?: boolean;
 };
 
 /**
@@ -27,6 +28,7 @@ export function GlassSurface({
   radius = 28,
   intensity = 70,
   clear = false,
+  interactive = false,
 }: Props) {
   const base = [
     styles.base,
@@ -34,12 +36,15 @@ export function GlassSurface({
     style,
   ];
 
-  if (Platform.OS === "ios" && isLiquidGlassAvailable()) {
+  // The glass API check is the one that matters for rendering: Expo Go can
+  // report the compatibility design while still exposing UIGlassEffect. The
+  // material supplies its own body, so tinting it here only flattens it.
+  if (Platform.OS === "ios" && isGlassEffectAPIAvailable()) {
     return (
       <GlassView
         glassEffectStyle={clear ? "clear" : "regular"}
         colorScheme={appearance}
-        tintColor={palette.glassTint}
+        isInteractive={interactive}
         style={base}
       >
         {children}

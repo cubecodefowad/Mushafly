@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Mushafly",
+    "slug": "mushafly",
+    "version": "1.0.0",
+    "scheme": "mushafly",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mushafly.app",
+      "buildNumber": "1",
+      "icon": {
+        "light": "./assets/images/icon.png",
+        "dark": "./assets/images/icon-dark.png"
+      },
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ],
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FAF8F3",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 148,
+          "resizeMode": "contain",
+          "dark": {
+            "backgroundColor": "#171916",
+            "image": "./assets/images/splash-icon-dark.png"
+          }
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-asset",
+      "expo-font",
+      "expo-status-bar"
+    ]
+  }
+}

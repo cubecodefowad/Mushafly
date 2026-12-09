@@ -45,7 +45,7 @@ was actually exercised.
 |---|---|---|
 | Quran text integrity | Verified | `data:validate` compares every packaged verse against the pinned checkout; `tests/unit/data-integrity.test.ts` asserts 114 surahs / 6,236 numbered verses |
 | Surah coverage | Verified | 114 prerendered surah routes in the build output |
-| Translation coverage | Verified | `en.itani`, `id.indonesian` and the Arabic commentary `ar.muyassar` are validated row-for-row against the pinned files; the source's Bismillah convention (absent in surahs 1 and 9, unnumbered elsewhere, and absent from the Arabic commentary) is asserted, never inferred |
+| Translation coverage | Verified | `id.indonesian` and the Arabic commentary `ar.muyassar` are validated row-for-row against the pinned files, and `en.sahih` against the Tanzil XML; the source's Bismillah convention (absent in surahs 1 and 9, unnumbered elsewhere, and absent from the Arabic commentary) is asserted, never inferred |
 | Tajweed integrity | Verified | Every source offset maps to exact characters or is flagged unpinnable (`tests/unit/tajweed.test.ts`); unpinnable verses show the source-anomaly notice instead of invented rules |
 | Audio reliability | Verified | One-to-one verse-to-file mapping asserted (`001.mp3`, `255.mp3`, Bismillah `000.mp3`); playback is progressive enhancement |
 | Reading performance | Verified | LCP 168–380 ms desktop, 1.0–1.4 s mobile Fast 3G + 4× CPU (target ≤ 2.5 s) |
@@ -97,41 +97,37 @@ this project redistributes.
 
 ## Translations and sign alignment (added after the release pass)
 
-- The reader offers **68 datasets in 29 language groups**: the three quranjson
-  editions (`en`, `id`, `ar`) plus 65 Tanzil editions converted from the XML in
-  `data/tanzil/`. Only English is part of the statically rendered page; every
-  other dataset is a per-surah file under
-  `public/quran/translation/<tanzil-id>/NNN.json`, fetched same-origin only when
-  selected, so Al-Baqara's HTML does not carry 68 datasets.
+- The reader offers **three datasets**: `en.sahih` (Saheeh International,
+  converted from the XML in `data/tanzil/`) plus the quranjson Arabic (`ar`) and
+  Indonesian (`id`) editions. The English dataset is part of the statically
+  rendered page; the other two are per-surah files under
+  `public/quran/translation/<code>/NNN.json`, fetched same-origin only when
+  selected, so Al-Baqara's HTML does not carry every dataset.
 - `scripts/download-tanzil-translations.mjs` downloads the XML and records any
   repair it had to make (Tanzil's metadata comment uses `--` runs that XML
-  forbids; `ps.abdulwali` also carried four illegal control characters, which are
-  listed in `data/tanzil/manifest.json`).
+  forbids).
   `scripts/lib/tanzil.mjs` converts each document to `{name, index, verse,
   count}` per surah, refuses mismatched headers, verse counts or ordering, and
   writes `src/data/generated/tanzil-translations.json`, `tanzil-keys.ts` and
   `tanzil-excluded.json`. The raw XML stays out of the deployed bundle.
-- Every integrated dataset holds 114 surah files and 6,236 non-empty verses.
-  Two requested editions are excluded because Tanzil's own XML has empty verse
-  records — `sq.mehdiu` (21:56, 77:14) and `ku.asan` (108:3). No text was filled
-  in or copied from another edition; the exclusions are listed with their reason
-  in `/settings/` and in `docs/tanzil-validation.md`.
+- The integrated dataset holds 114 surah files and 6,236 non-empty verses. No
+  verse text is filled in or copied from another edition.
 - `npm run data:validate:tanzil` re-parses the XML, compares every verse string
   with the generated file, checks each count against `surah-meta.json` and fails
-  on any drift (65 datasets / 405,340 rows / 0 errors at the current pin).
-  `tests/unit/tanzil-translations.test.ts` walks all 114 files of every dataset
-  through the app registry, and the Playwright reader test selects an Urdu and a
-  Bengali dataset and compares the rendered verse with the packaged file.
-- Urdu renders in the bundled Nastaliq face while the other right-to-left
-  editions (Arabic, Persian, Pashto, Sindhi, Uyghur) use the Arabic face. Each
+  on any drift (1 dataset / 6,236 rows / 0 errors at the current pin).
+  `tests/unit/tanzil-translations.test.ts` walks all 114 files of the dataset
+  through the app registry, and the Playwright reader test selects Saheeh
+  International and compares the rendered verse with the packaged file.
+- The Arabic commentary renders right-to-left in the Arabic face; the English
+  and Indonesian datasets render left-to-right in the serif face. Each
   translation paragraph takes its `lang` and `dir` from the registry. Browser
-  check: `ur.junagarhi` renders `dir="rtl" lang="ur"` in Nastaliq, `bn.bengali`
-  and `tr.yazir` render `dir="ltr"`, and the selection survives navigation to
-  another surah through `mushafly.settings.v1`.
+  check: `ar` renders `dir="rtl" lang="ar"`, `id` and `en.sahih` render
+  `dir="ltr"`, and the selection survives navigation to another surah through
+  `mushafly.settings.v1`.
 - The reader toolbar, the reading-settings sheet and `/settings/` share one
-  translation picker: a themed dialog with a search field and a 29-group list,
-  rather than a native `<select>`. A native menu cannot be styled and, with 68
-  entries, opens as an operating-system list taller than the window. The
+  translation picker: a themed dialog with a search field and a language-grouped
+  list, rather than a native `<select>`. A native menu cannot be styled and
+  opens as an operating-system list taller than the window. The
   picker filters on language, translator and edition name, supports
   Arrow/Home/End/Enter navigation over a single `listbox`, closes on Escape
   even while the search field has focus, and returns focus to its trigger.
@@ -233,9 +229,9 @@ back to the untouched source string.
 - On a throttled 3G profile the Inter body font can arrive after first paint, so
   Latin text may briefly show the system fallback. Arabic text uses a preloaded
   45 KiB subset and is unaffected.
-- Search indexes the Arabic source and the English Itani translation only. The
-  other 65 datasets are reading options, not search fields, so the on-demand
-  index does not grow with each translation.
+- Search indexes the Arabic source and the Saheeh International English
+  translation only. The Arabic and Indonesian datasets are reading options, not
+  search fields, so the on-demand index does not grow with each translation.
 - The Arabic translation option is a commentary (tafsir), not a translation of
   the ayah, and it carries no text for the unnumbered Bismillah. The interface
   labels it as Arabic and the attribution names Tafsir al-Muyassar.

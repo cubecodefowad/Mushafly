@@ -6,14 +6,13 @@
   "pinnedAt": "2026-10-18",
   "translations": [
     {
-      "languageCode": "en",
-      "id": "en.itani",
-      "label": "English",
-      "name": "Itani",
-      "translator": "Talal Itani",
-      "source": "Tanzil.net",
-      "lastUpdate": "July 19, 2013",
-      "direction": "ltr"
+      "languageCode": "ar",
+      "id": "ar.muyassar",
+      "label": "العربية",
+      "name": "Tafsir al-Muyassar",
+      "translator": "King Fahad Quran Complex",
+      "source": "alquran.cloud",
+      "direction": "rtl"
     },
     {
       "languageCode": "id",
@@ -24,15 +23,6 @@
       "source": "Tanzil.net",
       "lastUpdate": "June 4, 2010",
       "direction": "ltr"
-    },
-    {
-      "languageCode": "ar",
-      "id": "ar.muyassar",
-      "label": "العربية",
-      "name": "Tafsir al-Muyassar",
-      "translator": "King Fahad Quran Complex",
-      "source": "alquran.cloud",
-      "direction": "rtl"
     }
   ],
   "audio": {
@@ -50,9 +40,8 @@
     "translationEntries": 6348,
     "numberedTranslations": 6236,
     "translationRows": {
-      "en": 6348,
-      "id": 6348,
-      "ar": 6236
+      "ar": 6236,
+      "id": 6348
     },
     "tajweedSegments": 60841,
     "tajweedRules": {

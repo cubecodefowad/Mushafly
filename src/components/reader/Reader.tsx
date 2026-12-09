@@ -24,6 +24,7 @@ import { TranslationPicker } from "@/components/settings/TranslationPicker";
 import { sourceInfo } from "@/data/attribution";
 import { reciterInfo } from "@/data/reciters";
 import {
+  STATIC_TRANSLATION,
   TANZIL_TRANSLATIONS,
   translationInfo,
   translationLabel,
@@ -61,12 +62,12 @@ export function Reader({ surah }: { surah: SurahView }) {
     };
   }, []);
 
-  // English is part of the static page. Every other dataset is a same-origin
-  // file fetched only when the reader selects it, so a surah page does not
-  // carry the whole corpus in its HTML.
+  // The default English dataset is part of the static page. Every other
+  // dataset is a same-origin file fetched only when the reader selects it, so
+  // a surah page does not carry the whole corpus in its HTML.
   const language = settings.translation;
   useEffect(() => {
-    if (language === "en") {
+    if (language === STATIC_TRANSLATION) {
       setTranslation(null);
       setTranslationStatus("idle");
       return;
@@ -96,7 +97,7 @@ export function Reader({ surah }: { surah: SurahView }) {
 
   const activeTranslation = translationInfo(language);
   const translationFor = (verse: VerseView): string | null => {
-    if (language === "en") return verse.translation;
+    if (language === STATIC_TRANSLATION) return verse.translation;
     // While the selected dataset is in flight (or if it fails), the English
     // text already in the page stays readable; the status line says why.
     if (translation?.language !== language) return verse.translation;
@@ -302,7 +303,9 @@ export function Reader({ surah }: { surah: SurahView }) {
                     }
                     onTogglePlay={togglePlay}
                     translation={
-                      language === "en" ? undefined : translationFor(surah.bismillah)
+                      language === STATIC_TRANSLATION
+                        ? undefined
+                        : translationFor(surah.bismillah)
                     }
                     translationLanguage={language}
                   />
@@ -317,7 +320,9 @@ export function Reader({ surah }: { surah: SurahView }) {
                     active={audio.current?.key === verse.key}
                     playing={audio.status === "playing" && audio.current?.key === verse.key}
                     onTogglePlay={togglePlay}
-                    translation={language === "en" ? undefined : translationFor(verse)}
+                    translation={
+                      language === STATIC_TRANSLATION ? undefined : translationFor(verse)
+                    }
                     translationLanguage={language}
                     onBookmarkToggled={(added) =>
                       showToast(

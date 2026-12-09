@@ -50,7 +50,7 @@ describe("Quran search", () => {
   });
 
   it("supports multi-word queries and caps results", () => {
-    const result = searchQuran(index.entries, "most merciful", "english", 5);
+    const result = searchQuran(index.entries, "entirely merciful", "english", 5);
     expect(result.total).toBeGreaterThan(5);
     expect(result.matches).toHaveLength(5);
   });

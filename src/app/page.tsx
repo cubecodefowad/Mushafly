@@ -27,9 +27,9 @@ export default function HomePage() {
             A quiet place to read the Quran.
           </h1>
           <p className="mt-5 max-w-lg text-[0.9375rem] leading-relaxed text-muted">
-            All 114 surahs in Arabic, with 68 translations across 29 languages,
-            including English, Indonesian and Urdu, an Arabic commentary,
-            source-derived Tajweed and verse-by-verse recitation. Read slowly.
+            All 114 surahs in Arabic, with English, Arabic and Indonesian
+            translations, source-derived Tajweed and verse-by-verse recitation.
+            Read slowly.
             Your place is kept privately on this device.
           </p>
 

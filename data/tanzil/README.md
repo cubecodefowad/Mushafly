@@ -5,7 +5,7 @@ The translation corpus requested for Mushafly, downloaded directly from
 
 ## Contents
 
-- `xml/<tanzil-id>.xml` — 67 translations covering 30 languages.
+- `xml/en.sahih.xml` — the Saheeh International English translation.
 - `manifest.json` — machine-readable index: language, translator, native name,
   last update, file size, SHA-256, and verse counts, plus the requested
   attribution (`requestedAs`) for every file.
@@ -18,17 +18,16 @@ Every file was validated after download:
 - no unescaped XML entities
 - parses as XML 1.0 with a strict parser
 
-The two Arabic entries (`ar.jalalayn`, `ar.muyassar`) are tafsir works, not
-word-for-word translations; they are included because they were requested.
+Only the Saheeh International English edition is kept here. The Arabic
+(Tafsir al-Muyassar) and Indonesian editions the reader offers come from the
+pinned quranjson dataset.
 
 ## Integration status
 
-`npm run data:prepare` converts the XML into `public/quran/translation/<id>/`.
-65 datasets are integrated. `ku.asan` and `sq.mehdiu` are **excluded** because
-their live Tanzil XML contains empty verse records (`108:3` and `21:56`, `77:14`
-respectively); no text was inferred or copied from another edition. The
-exclusion is recorded in `src/data/generated/tanzil-excluded.json`, and the
-full check-by-check result is in
+`npm run data:prepare` converts the XML into
+`public/quran/translation/en.sahih/`. One dataset is integrated and none is
+excluded. The exclusion list in `src/data/generated/tanzil-excluded.json` is
+empty, and the full check-by-check result is in
 [`../../docs/tanzil-validation.md`](../../docs/tanzil-validation.md).
 
 ## Source fidelity
@@ -40,10 +39,9 @@ downloader therefore makes exactly two kinds of repair, both recorded:
 1. **Comment separators** — runs of `-` inside the metadata comment become `=`.
    Two lines per file; no metadata values are affected. The document body
    (everything after the comment) is byte-identical to Tanzil's response.
-2. **Illegal control characters** — `ps.abdulwali.xml` contains four characters
-   that XML 1.0 cannot represent: U+0016 in verses 6:69, 36:8 and 41:44, plus
-   U+001A in 6:69. They are removed, and the entry's `repairs` array in
-   `manifest.json` records it.
+2. **Illegal control characters** — if a file contains characters that XML 1.0
+   cannot represent, they are removed and the entry's `repairs` array in
+   `manifest.json` records it. The current corpus needs no such repair.
 
 `manifest.json` hashes describe the repaired files, not Tanzil's raw bytes.
 

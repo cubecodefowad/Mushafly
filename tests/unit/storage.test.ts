@@ -72,7 +72,7 @@ describe("local storage validation", () => {
     expect(parsed.autoScroll).toBe(true);
     expect(parsed.theme).toBe("system");
     expect(parsed.mushaf).toBe("madinah");
-    expect(parsed.translation).toBe("en");
+    expect(parsed.translation).toBe("en.sahih");
     expect(parsed.hadithTranslation).toBe("en");
 
     expect(parseSettings({ hadithTranslation: "ur" }).hadithTranslation).toBe("ur");
@@ -82,13 +82,13 @@ describe("local storage validation", () => {
 
     expect(parseSettings({ translation: "id" }).translation).toBe("id");
     expect(parseSettings({ translation: "ar" }).translation).toBe("ar");
-    expect(parseSettings({ translation: "ur.junagarhi" }).translation).toBe(
-      "ur.junagarhi",
+    expect(parseSettings({ translation: "en.sahih" }).translation).toBe(
+      "en.sahih",
     );
     expect(parseSettings({ reciter: "alafasy" }).reciter).toBe("alafasy");
     expect(parseSettings({ reciter: "husary" }).reciter).toBe(DEFAULT_SETTINGS.reciter);
     expect(parseSettings({ reciter: 7 }).reciter).toBe(DEFAULT_SETTINGS.reciter);
-    expect(parseSettings({ translation: "fr" }).translation).toBe("en");
+    expect(parseSettings({ translation: "fr" }).translation).toBe("en.sahih");
     expect(parseSettings({ mushaf: "sepia" }).mushaf).toBe("plain");
     expect(parseSettings({ mushaf: 7 }).mushaf).toBe("plain");
     expect(parseSettings({}).mushaf).toBe("plain");

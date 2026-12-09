@@ -48,7 +48,7 @@ test("surah reader keeps Arabic and English separate and aligned to source", asy
 /**
  * Opens a translation picker from its trigger and chooses a dataset. The
  * picker is a dialog, because a native select menu cannot be themed and a
- * 68-entry OS list is taller than most windows.
+ * long OS list is taller than most windows.
  */
 async function pickTranslation(
   page: Page,
@@ -66,7 +66,7 @@ async function pickTranslation(
 test("the reader switches translation language and remembers it", async ({ page }) => {
   await page.goto("/surah/1/");
   const trigger = page.getByRole("button", { name: "Translation language" });
-  await expect(trigger).toContainText("Itani");
+  await expect(trigger).toContainText("Saheeh International");
 
   const verse = page.locator("#verse-1 .translation-text");
   await expect(verse).toHaveAttribute("lang", "en");
@@ -92,7 +92,7 @@ test("the reader switches translation language and remembers it", async ({ page 
   await offPicker.locator('[data-value="off"]').click();
   await expect(offPicker).toBeHidden();
   await expect(page.locator("#verse-1 .translation-text")).toHaveCount(0);
-  await pickTranslation(page, "Translation language", "Itani", "en");
+  await pickTranslation(page, "Translation language", "Saheeh", "en.sahih");
   await expect(page.locator("#verse-1 .translation-text")).toHaveAttribute("lang", "en");
 
   // The reading-settings sheet offers the same picker and updates the toolbar.
@@ -109,27 +109,23 @@ test("the reader switches translation language and remembers it", async ({ page 
   await expect(page.locator("#verse-1 .translation-text")).toHaveAttribute("lang", "id");
 });
 
-test("the reader offers the Tanzil datasets and renders their own text", async ({
-  page,
-}) => {
+test("the reader renders the Saheeh International dataset", async ({ page }) => {
   await page.goto("/surah/1/");
   const trigger = page.getByRole("button", { name: "Translation language" });
   const verse = page.locator("#verse-1 .translation-text");
 
-  await pickTranslation(page, "Translation language", "Junagarhi", "ur.junagarhi");
-  await expect(verse).toHaveAttribute("lang", "ur");
+  await pickTranslation(page, "Translation language", "Muyassar", "ar");
+  await expect(verse).toHaveAttribute("lang", "ar");
   await expect(verse).toHaveAttribute("dir", "rtl");
-  await expect(verse).toHaveText(translationVerse("ur.junagarhi", 1, 1));
 
-  await pickTranslation(page, "Translation language", "Muhiuddin", "bn.bengali");
-  await expect(verse).toHaveAttribute("lang", "bn");
-  await expect(verse).toHaveAttribute("dir", "ltr");
-  await expect(verse).toHaveText(translationVerse("bn.bengali", 1, 1));
+  await pickTranslation(page, "Translation language", "Saheeh", "en.sahih");
+  await expect(verse).toHaveAttribute("lang", "en");
+  await expect(verse).toHaveText(translationVerse("en.sahih", 1, 1));
 
   await page.reload();
-  await expect(trigger).toContainText("Muhiuddin Khan");
+  await expect(trigger).toContainText("Saheeh International");
   await expect(page.locator("#verse-1 .translation-text")).toHaveText(
-    translationVerse("bn.bengali", 1, 1),
+    translationVerse("en.sahih", 1, 1),
   );
 });
 
@@ -143,14 +139,14 @@ test("the translation picker is styled, searchable and keyboard dismissible", as
 
   const search = picker.getByRole("searchbox", { name: "Search translations" });
   await expect(search).toBeFocused();
-  await expect(picker.getByRole("option")).toHaveCount(68);
+  await expect(picker.getByRole("option")).toHaveCount(4);
 
   // The dialog is themed, not an operating-system menu.
   const surface = await picker.evaluate((node) => getComputedStyle(node).backgroundColor);
   expect(surface).not.toBe("rgba(0, 0, 0, 0)");
 
-  await search.fill("urdu");
-  await expect(picker.getByRole("option")).toHaveCount(6);
+  await search.fill("arabic");
+  await expect(picker.getByRole("option")).toHaveCount(1);
   await search.fill("zzzz");
   await expect(picker.getByText("No translation matches")).toBeVisible();
 
@@ -187,7 +183,7 @@ test("bookmarks persist after reload and appear on the bookmarks page", async ({
   await page.goto("/bookmarks/");
   await expect(page.locator("main ul li")).toHaveCount(1);
   await expect(page.locator("main")).toContainText("Al-Fatiha");
-  await expect(page.locator("main")).toContainText("In the name of God");
+  await expect(page.locator("main")).toContainText("In the name of Allah");
 
   await page.getByRole("button", { name: "Remove bookmark" }).click();
   await page.getByRole("button", { name: "Confirm remove bookmark" }).click();

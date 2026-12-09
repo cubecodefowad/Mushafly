@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Link2, Pause, Play } from "lucide-react";
 import { BookmarkButton } from "@/components/bookmarks/BookmarkButton";
-import { translationInfo } from "@/data/translations";
+import { STATIC_TRANSLATION, translationInfo } from "@/data/translations";
 import type {
   ReaderSettings,
   SurahView,
@@ -66,7 +66,7 @@ export function Verse({
   onTogglePlay,
   onBookmarkToggled,
   translation = verse.translation,
-  translationLanguage = "en",
+  translationLanguage = STATIC_TRANSLATION,
 }: Props) {
   const isBismillah = verse.number === 0;
   const info = translationInfo(translationLanguage);

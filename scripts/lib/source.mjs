@@ -11,21 +11,23 @@ export const SOURCE_ROOT = path.resolve(".quranjson");
 export const PUBLIC_DATA_ROOT = path.resolve("public/quran");
 export const LOCK_PATH = path.resolve("src/data/source-lock.json");
 
+/** The quranjson translation datasets that are still offered. The English
+ * dataset (Saheeh International) is converted from Tanzil XML in
+ * `scripts/lib/tanzil.mjs`. */
 export const TRANSLATIONS = [
   {
-    languageCode: "en",
-    id: "en.itani",
-    label: "English",
-    name: "Itani",
-    shortName: "Itani",
-    translator: "Talal Itani",
-    source: "Tanzil.net",
-    lastUpdate: "July 19, 2013",
-    direction: "ltr",
-    htmlLang: "en",
-    language: "English",
-    group: "English",
-    rows: 6348,
+    languageCode: "ar",
+    id: "ar.muyassar",
+    label: "العربية",
+    name: "Tafsir al-Muyassar",
+    shortName: "Muyassar",
+    translator: "King Fahad Quran Complex",
+    source: "alquran.cloud",
+    direction: "rtl",
+    htmlLang: "ar",
+    language: "Arabic",
+    group: "Arabic",
+    rows: 6236,
   },
   {
     languageCode: "id",
@@ -41,20 +43,6 @@ export const TRANSLATIONS = [
     language: "Indonesian",
     group: "Indonesian",
     rows: 6348,
-  },
-  {
-    languageCode: "ar",
-    id: "ar.muyassar",
-    label: "العربية",
-    name: "Tafsir al-Muyassar",
-    shortName: "Muyassar",
-    translator: "King Fahad Quran Complex",
-    source: "alquran.cloud",
-    direction: "rtl",
-    htmlLang: "ar",
-    language: "Arabic",
-    group: "Arabic",
-    rows: 6236,
   },
 ];
 
@@ -110,7 +98,7 @@ export function surahFile(n) {
 export function tajweedFile(n) {
   return `source/tajweed/surah_${n}.json`;
 }
-export function translationFile(n, languageCode = "en") {
+export function translationFile(n, languageCode) {
   return `source/translation/${languageCode}/${languageCode}_translation_${n}.json`;
 }
 export function audioIndexFile(n) {

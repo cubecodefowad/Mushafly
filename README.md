@@ -1,10 +1,11 @@
 # Mushafly
 
 An elegant, source-faithful Quran reading experience. All 114 surahs in
-Arabic, with 68 selectable translation datasets across 29 languages and an
-Arabic commentary (Tafsir al-Muyassar), repository-derived Tajweed
-highlighting, verse-by-verse recitation, local bookmarks, Arabic/English
-search and four reading-page designs inspired by bound mushafs. A second
+Arabic, with three translations — Saheeh International (English), Tafsir
+al-Muyassar (Arabic) and the Indonesian Ministry of Religious Affairs edition —
+repository-derived Tajweed highlighting, verse-by-verse recitation, local
+bookmarks, Arabic/English search and four reading-page designs inspired by
+bound mushafs. A second
 section, Hadithly, carries ten hadith collections in Arabic with every
 translation the dataset publishes — eight languages — and their gradings,
 searchable in Arabic beside any one of those translations. No account, no
@@ -50,7 +51,7 @@ export. Output is written to `out/`.
 | Surahs | 114 |
 | Numbered verses | 6,236 |
 | Arabic rows | 6,348 (6,236 numbered + 112 unnumbered Bismillah rows) |
-| Translations | 68 datasets: `en.itani`, `id.indonesian`, `ar.muyassar` (quranjson) plus 65 Tanzil datasets across 29 languages, including six Urdu translations. See Settings → Attribution. |
+| Translations | Three datasets: `en.sahih` (Saheeh International, converted from Tanzil XML), `ar.muyassar` (Tafsir al-Muyassar, King Fahad Quran Complex) and `id.indonesian` (Indonesian Ministry of Religious Affairs). See Settings → Attribution. |
 | Recitation | Saad Al-Ghamadi, versebyversequran.com, ~40 kbps (default, pinned) — plus 70 editions from everyayah.com (Arabic Hafs, two Warsh readings, six translated recitations), streamed per ayah |
 | Tajweed ranges | 60,841 across 18 rule identifiers |
 | Audio entries | 6,348 files (425 MB, not bundled) |
@@ -306,9 +307,9 @@ node scripts/generate-brand-assets.mjs   # regenerate public/brand/ from assets/
   corrupted range fixtures (bounds, overlap, unknown rule), BOM handling,
   normalization and excerpt mapping, search in both languages, storage
   validation and the pre-rename key migration, adapter coverage and audio
-  mapping, all three quranjson datasets including the Arabic commentary's
-  missing Bismillah row, all 65 generated Tanzil datasets and their 405,340
-  non-empty rows, Urdu text preservation and direction metadata, the optical
+  mapping, the two quranjson datasets including the Arabic commentary's
+  missing Bismillah row, the generated Saheeh International dataset and its
+  6,236 rows, direction metadata, the optical
   offsets that align the standalone Tajweed signs, and Hadithly's catalogue,
   files, helpers and reading position, a file for every book in every
   advertised translation (10 collections, 36,110 narrations, eight languages),
@@ -317,8 +318,8 @@ node scripts/generate-brand-assets.mjs   # regenerate public/brand/ from assets/
   Arabic and the translation match.
 - **Playwright (67 tests × Chromium, Firefox and WebKit = 201 runs):** home
   directory, reader directionality and exact strings, translation switching and
-  persistence, the searchable translation picker, Tanzil datasets rendering their
-  own text, Tajweed toggle, bookmark persistence after reload, Arabic/English
+  persistence, the searchable translation picker, the Saheeh International
+  dataset rendering its own text, Tajweed toggle, bookmark persistence after reload, Arabic/English
   search, on-demand search index, theme-aware mark and browser icons, canonical
   and social metadata, sitemap/robots, the 404 page, legal pages and their
   footer links, pre-rename data migration, theme persistence, settings dialog
@@ -338,8 +339,8 @@ into the release — is recorded in [`docs/verification.md`](docs/verification.m
 - Semantic landmarks, one `h1` per route, skip link, visible focus.
 - Arabic containers use `lang="ar" dir="rtl"`; every translation declares its
   own `lang` and `dir` from the registry. Right-to-left translations use the
-  Arabic face, Urdu uses Nastaliq, and left-to-right translations use the serif
-  face. The Arabic commentary is kept visually distinct from the ayah text.
+  Arabic face and left-to-right translations use the serif face. The Arabic
+  commentary is kept visually distinct from the ayah text.
 - Icon-only controls have accessible names; dialogs are native `<dialog>`.
 - Tajweed is never encoded by color alone: dotted underlines and a rule key with
   labels and descriptions accompany the colors. All 18 rule colors pass 4.5:1
@@ -454,14 +455,14 @@ verifies it. How to report a problem: [SECURITY.md](SECURITY.md).
 
 - Quran data: semarketir/quranjson, MIT, revision
   `7ca6f46ec9a1a029cdb220c2531d509f4a5b5e98`.
-- English translation: Talal Itani, `en.itani`, Tanzil.net, 2013-07-19.
+- English translation: Saheeh International, `en.sahih`, converted from
+  Tanzil XML (`data/tanzil/xml/en.sahih.xml`).
 - Indonesian translation: Indonesian Ministry of Religious Affairs,
   `id.indonesian`, Tanzil.net, 2010-06-04.
 - Arabic commentary: King Fahad Quran Complex, `ar.muyassar` (Tafsir
   al-Muyassar), alquran.cloud. This dataset is a tafsir, not a translation of the
   ayah, and it has no entry for the unnumbered Bismillah row.
-- Tanzil corpus: 65 translations across 29 languages, downloaded from
-  <https://tanzil.net/trans/>. Non-commercial use only; see
+- Tanzil source: <https://tanzil.net/trans/>. Non-commercial use only; see
   `THIRD_PARTY_NOTICES.md` and Settings → Attribution.
 - Recitation: Saad Al-Ghamadi, versebyversequran.com, ~40 kbps (the pinned
   default), and 70 editions from everyayah.com in Arabic Hafs, the Warsh
@@ -487,9 +488,10 @@ before redistribution.
 ## Limitations
 
 - No user accounts, cloud sync, offline audio downloads or Mushaf page images.
-- Search indexes the Arabic source and the English Itani translation. The
-  Indonesian and Arabic commentary are reading options, not search fields, so
-  the on-demand index stays at 3.64 MiB instead of growing with every language.
+- Search indexes the Arabic source and the Saheeh International English
+  translation. The Indonesian and Arabic commentary are reading options, not
+  search fields, so the on-demand index stays small instead of growing with
+  every language.
 - Hadith search covers Arabic and one translation at a time. The picker offers
   all eight, but a query never spans two translations at once. Because the
   postings hold no word positions, results are listed in the library's reading

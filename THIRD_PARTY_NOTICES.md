@@ -36,21 +36,6 @@ The repository's MIT license covers the repository's software. It does not by
 itself resolve separate content licenses for translation or audio; those
 attributions are preserved below.
 
-## English translation — Talal Itani
-
-From `source/translation/en/.sources` in the pinned revision:
-
-- Name: Itani
-- Translator: Talal Itani
-- Language: English
-- ID: `en.itani`
-- Last update: July 19, 2013
-- Source: Tanzil.net
-
-The translation is displayed exactly as supplied in the pinned dataset. Anyone
-redistributing this application should verify the current Tanzil.net terms for
-the translation text.
-
 ## Indonesian translation — Indonesian Ministry of Religious Affairs
 
 From `source/translation/id/.sources` in the pinned revision:
@@ -82,12 +67,12 @@ unnumbered Bismillah row. The upstream `.sources` file records no last-update
 date; the application does not invent one. Anyone redistributing this
 application should verify the current terms for the commentary text.
 
-## Tanzil translation corpus
+## Tanzil translation — Saheeh International
 
 Source: <https://tanzil.net/trans/>
 Downloaded: October 2026
-Integrated: 65 translation datasets across 29 languages
-Excluded: `ku.asan` and `sq.mehdiu` (empty verse records in Tanzil's XML)
+Dataset: `en.sahih` (Saheeh International, English)
+Excluded: none
 
 Tanzil's terms state that the translations are for non-commercial purposes
 only; other use requires permission from the translator or publisher. When more
@@ -98,11 +83,10 @@ Settings attribution panel, the Accuracy page and the Terms page.
 The source XML is not modified. The conversion pipeline removes the leading
 metadata comment in memory because `--` is illegal inside an XML comment. The
 comment separators are not part of any translation. Verse text is decoded from
-XML entities and written unchanged. The two excluded datasets remain in
-`data/tanzil/xml/` with their source text; no verses were inferred, copied from
-another edition, or silently dropped. The exact per-dataset attribution and
-the excluded verse references are in `data/tanzil/manifest.json`,
-`src/data/generated/tanzil-excluded.json` and `docs/tanzil-validation.md`.
+XML entities and written unchanged. No verses were inferred, copied from another
+edition, or silently dropped. The dataset's attribution is in
+`data/tanzil/manifest.json` and the check-by-check result is in
+`docs/tanzil-validation.md`.
 
 ## Recitation — Saad Al-Ghamadi
 

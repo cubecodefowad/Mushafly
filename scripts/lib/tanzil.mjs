@@ -29,18 +29,10 @@ const RTL_LANGUAGES = new Set(["ar", "fa", "ku", "ps", "sd", "ug", "ur"]);
  * Tanzil translations with empty verse records in the live XML. They are not
  * integrated because Mushafly requires every verse to carry text; filling or
  * skipping them would change the source. Kept here so the exclusion is
- * explicit and is re-checked against the source on every conversion.
+ * explicit and is re-checked against the source on every conversion. The
+ * current corpus has no such dataset.
  */
-export const EXCLUDED_TANZIL = {
-  "ku.asan": {
-    reason: "Tanzil XML has an empty translation at 108:3.",
-    empty: ["108:3"],
-  },
-  "sq.mehdiu": {
-    reason: "Tanzil XML has empty translations at 21:56 and 77:14.",
-    empty: ["21:56", "77:14"],
-  },
-};
+export const EXCLUDED_TANZIL = {};
 
 const HTML_LANG = {
   ar: "ar",
@@ -76,39 +68,7 @@ const HTML_LANG = {
 };
 
 /** Short labels for selectors where the Tanzil native name is not Latin. */
-const SHORT_NAMES = {
-  "am.sadiq": "Sadiq & Sani Habib",
-  "ar.jalalayn": "Jalalayn",
-  "ar.muyassar": "Muyassar (Tanzil)",
-  "bn.bengali": "Muhiuddin Khan",
-  "bn.hoque": "Zohurul Hoque",
-  "fa.khorramdel": "Khorramdel",
-  "hi.farooq": "Farooq Khan & Ahmed",
-  "hi.hindi": "Suhel Farooq & Nadwi",
-  "id.indonesian": "Indonesian Ministry (Tanzil)",
-  "id.muntakhab": "Quraish Shihab",
-  "ku.asan": "Burhan Muhammad-Amin",
-  "ml.abdulhameed": "Abdul Hameed & Parappoor",
-  "ml.karakunnu": "Karakunnu & Elayavoor",
-  "ps.abdulwali": "Abdulwali Khan",
-  "ru.abuadel": "Abu Adel",
-  "ru.kalam": "Kalam Sharif",
-  "ru.kuliev": "Kuliev",
-  "ru.kuliev-alsaadi": "Kuliev + as-Saadi",
-  "ru.muntahab": "Al-Muntakhab",
-  "ru.osmanov": "Osmanov",
-  "sd.amroti": "Taj Mehmood Amroti",
-  "tr.bulac": "Ali Bulaç",
-  "tt.nugman": "Yakub Ibn Nugman",
-  "ug.saleh": "Muhammad Saleh",
-  "ur.ahmedali": "Ahmed Ali",
-  "ur.jalandhry": "Jalandhry",
-  "ur.junagarhi": "Junagarhi",
-  "ur.kanzuliman": "Kanzul Iman",
-  "ur.maududi": "Maududi",
-  "ur.qadri": "Tahir ul Qadri",
-  "uz.sodik": "Muhammad Sodik",
-};
+const SHORT_NAMES = {};
 
 const ENTITIES = {
   amp: "&",

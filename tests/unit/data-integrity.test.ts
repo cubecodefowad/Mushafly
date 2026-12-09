@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { allSurahMeta, loadSurah, sourceInfo } from "@/data/quran-source";
+import { translationInfo } from "@/data/translations";
 
 describe("Quran data adapter", () => {
   it("covers all 114 surahs and 6,236 numbered verses", () => {
@@ -43,9 +44,9 @@ describe("Quran data adapter", () => {
     expect(loadSurah(9).bismillah).toBeNull();
     const two = loadSurah(2);
     expect(two.bismillah).not.toBeNull();
-    expect(two.bismillah?.translation).toBe(
-      "In the name of God, the Gracious, the Merciful.",
-    );
+    // The static English dataset (Tanzil) has no unnumbered Bismillah row, so
+    // the row shows the Arabic alone rather than borrowed text.
+    expect(two.bismillah?.translation).toBeNull();
     expect(loadSurah(114).bismillah).not.toBeNull();
   });
 
@@ -60,13 +61,12 @@ describe("Quran data adapter", () => {
     expect(sourceInfo.repository).toBe("https://github.com/semarketir/quranjson");
     expect(sourceInfo.commit).toHaveLength(40);
     expect(sourceInfo.translations.map((entry) => entry.id)).toEqual([
-      "en.itani",
-      "id.indonesian",
       "ar.muyassar",
+      "id.indonesian",
     ]);
-    const english = sourceInfo.translations.find((entry) => entry.languageCode === "en");
-    expect(english?.translator).toBe("Talal Itani");
-    expect(english?.source).toBe("Tanzil.net");
+    const english = translationInfo("en.sahih");
+    expect(english.translator).toBe("Saheeh International");
+    expect(english.source).toBe("Tanzil.net");
     expect(sourceInfo.audio.reciter).toBe("Saad Al-Ghamadi");
   });
 });

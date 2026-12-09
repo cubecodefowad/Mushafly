@@ -7,7 +7,7 @@ import type { TranslationLanguage } from "@/types/quran";
 
 /**
  * Native `<select>` dropdowns render as an operating-system menu, so a list of
- * 68 datasets arrives unthemed and taller than the window. This picker keeps
+ * long dataset list arrives unthemed and taller than the window. This picker keeps
  * the same data in a styled dialog with search, so readers can find an edition
  * by language, translator or name.
  */

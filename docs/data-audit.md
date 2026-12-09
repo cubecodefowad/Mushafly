@@ -14,7 +14,7 @@ authentic or free of errors; it documents how Mushafly handles the data faithful
 | License | MIT (Copyright 2015 Semar Ketir) |
 | Source files (non-MP3) | 806, hashed in `src/data/source-lock.json` |
 | MP3 files | 6,348 (425 MB), not bundled |
-| Runtime translations | `en.itani`, `id.indonesian`, `ar.muyassar` |
+| Runtime translations | `ar.muyassar`, `id.indonesian` (quranjson) + `en.sahih` (Tanzil) |
 | Runtime audio | Ghamadi, `versebyversequran.com` (default) + 70 editions from `everyayah.com` (streamed) |
 
 No other Quran content source, API, fallback repository or generated text is
@@ -94,8 +94,8 @@ Findings:
 
 ## Translations — `source/translation/<lang>/<lang>_translation_<n>.json`
 
-This section audits the three quranjson translation records only. The 65
-converted Tanzil datasets are audited separately in
+This section audits the quranjson translation records only. The converted
+Tanzil dataset is audited separately in
 [`tanzil-validation.md`](tanzil-validation.md).
 
 ```jsonc
@@ -109,16 +109,17 @@ converted Tanzil datasets are audited separately in
 
 Findings:
 
-- Three datasets are copied to the runtime tree and offered by the reader:
+- Two quranjson datasets are copied to the runtime tree and offered by the
+  reader; the English Saheeh International dataset is converted from Tanzil XML
+  instead:
 
   | File | Rows | Attribution |
   |---|---|---|
-  | `en/en_translation_<n>.json` | 6,348 | Itani / Talal Itani / `en.itani` / Tanzil.net / 2013-07-19 |
   | `id/id_translation_<n>.json` | 6,348 | Indonesian Ministry of Religious Affairs / `id.indonesian` / Tanzil.net / 2010-06-04 |
   | `ar/ar_translation_<n>.json` | 6,236 | King Fahad Quran Complex / `ar.muyassar` / alquran.cloud |
 
-- English and Indonesian include the same 112 unnumbered Bismillah rows as the
-  Arabic source. The Arabic dataset is **Tafsir al-Muyassar**, a commentary: it
+- Indonesian includes the same 112 unnumbered Bismillah rows as the Arabic
+  source. The Arabic dataset is **Tafsir al-Muyassar**, a commentary: it
   has no `verse_0` key at all and 6,236 numbered rows. The adapter treats a
   missing Arabic Bismillah as absent commentary; it never substitutes text.
 - Every numbered Arabic verse has a non-empty record in every language; every
@@ -234,7 +235,7 @@ Findings:
 ```text
 Pinned revision: 7ca6f46ec9a1a029cdb220c2531d509f4a5b5e98
 Validated 114 surahs, 6236 numbered verses,
-translations en/id/ar: 6348/6348/6236 rows,
+translations ar/id: 6236/6348 rows,
 60841 tajweed segments, 6348 audio entries.
 Known pinned anomalies: 108 out-of-bounds verses,
 39 overlapping verses, 1 BOM string.

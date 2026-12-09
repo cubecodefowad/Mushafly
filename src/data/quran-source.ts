@@ -4,6 +4,7 @@ import attribution from "@/data/generated/attribution.json";
 import surahMetaJson from "@/data/generated/surah-meta.json";
 import { renderTajweed, type RawTajweedRange } from "@/data/tajweed";
 import { TAJWEED_RULES } from "@/data/tajweed-rules";
+import { STATIC_TRANSLATION } from "@/data/translations";
 import type {
   AudioReference,
   SourceInfo,
@@ -91,7 +92,9 @@ export function loadSurah(number: number): SurahView {
   const meta = allSurahMeta[number - 1];
   const file = pad3(number);
   const arabic = readData<RawArabicSurah>(`surah/${file}.json`);
-  const translation = readData<RawTranslationSurah>(`translation/en/${file}.json`);
+  const translation = readData<RawTranslationSurah>(
+    `translation/${STATIC_TRANSLATION}/${file}.json`,
+  );
   const tajweed = readData<RawTajweedSurah>(`tajweed/${file}.json`);
   const audio = readData<RawAudioIndex>(`audio/${file}/index.json`);
 
@@ -105,9 +108,6 @@ export function loadSurah(number: number): SurahView {
     if (typeof sourceText !== "string") {
       throw new Error(`Missing Arabic verse ${number}:${verseNumber}`);
     }
-    if (typeof translation.verse[key] !== "string") {
-      throw new Error(`Missing English translation ${number}:${verseNumber}`);
-    }
 
     const rendered = renderTajweed(sourceText, tajweed.verse[key], {
       knownRules: KNOWN_RULES,
@@ -118,9 +118,12 @@ export function loadSurah(number: number): SurahView {
       number: verseNumber,
       key,
       arabic: sourceText,
-      translation: translation.verse[key],
+      // The unnumbered Bismillah row has no entry in some datasets (the static
+      // English one), so it stays untranslated instead of borrowing text.
+      translation:
+        typeof translation.verse[key] === "string" ? translation.verse[key] : null,
       arabicFile: `source/surah/surah_${number}.json`,
-      translationFile: `source/translation/en/en_translation_${number}.json`,
+      translationFile: `translation/${STATIC_TRANSLATION}/${file}.json`,
       tajweed: rendered,
       audio: audioRef,
       ...(reason ? { audioUnavailableReason: reason } : {}),

@@ -83,7 +83,6 @@ writeJson("juz.json", readJson(sourcePath("source/juz.json")));
 const surahMeta = [];
 for (const n of SURAH_NUMBERS) {
   const ar = readJson(sourcePath(surahFile(n)));
-  const en = readJson(sourcePath(translationFile(n)));
   const tajweed = readJson(sourcePath(tajweedFile(n)));
   const audio = readJson(sourcePath(audioIndexFile(n)));
 
@@ -91,9 +90,7 @@ for (const n of SURAH_NUMBERS) {
   for (const translation of TRANSLATIONS) {
     writeJson(
       `translation/${translation.languageCode}/${pad3(n)}.json`,
-      translation.languageCode === "en"
-        ? en
-        : readJson(sourcePath(translationFile(n, translation.languageCode))),
+      readJson(sourcePath(translationFile(n, translation.languageCode))),
     );
   }
   writeJson(`tajweed/${pad3(n)}.json`, tajweed);

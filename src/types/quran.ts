@@ -4,7 +4,7 @@ import type { TanzilTranslationKey } from "@/data/generated/tanzil-keys";
 import type { HadithLanguageCode } from "@/types/hadith";
 
 /** Unique selection key for every translation dataset. */
-export type TranslationLanguage = "en" | "id" | "ar" | TanzilTranslationKey;
+export type TranslationLanguage = "id" | "ar" | TanzilTranslationKey;
 
 export type TranslationInfo = {
   languageCode: TranslationLanguage;

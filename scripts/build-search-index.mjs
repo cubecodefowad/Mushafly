@@ -7,7 +7,9 @@ const entries = [];
 
 for (const n of SURAH_NUMBERS) {
   const arabic = readJson(path.join(PUBLIC_DATA_ROOT, `surah/${pad3(n)}.json`));
-  const english = readJson(path.join(PUBLIC_DATA_ROOT, `translation/en/${pad3(n)}.json`));
+  const english = readJson(
+    path.join(PUBLIC_DATA_ROOT, `translation/en.sahih/${pad3(n)}.json`),
+  );
 
   // verse_0 is the identical unnumbered Bismillah; 1:1 already covers it once.
   for (let v = 1; v <= arabic.count; v++) {

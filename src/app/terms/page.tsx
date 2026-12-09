@@ -28,9 +28,9 @@ export default function TermsPage() {
         <h2 id="what" className="display text-2xl">What Mushafly is</h2>
         <div className="mt-4 space-y-3 rounded-xl border border-line bg-surface p-5 text-sm leading-relaxed text-muted">
           <p>
-            Mushafly displays Quranic text with translations in 29 languages,
-            including English, Indonesian, Urdu and an Arabic commentary,
-            source-derived Tajweed highlighting and verse-by-verse recitation.
+            Mushafly displays Quranic text with English, Arabic and Indonesian
+            translations, source-derived Tajweed highlighting and verse-by-verse
+            recitation.
             It is a reading tool. It is not a religious authority and it does not
             issue rulings, tafsir or religious guidance.
           </p>
@@ -73,9 +73,9 @@ export default function TermsPage() {
               .map((entry) => `${entry.translator} (${entry.id})`)
               .join(", ")}
             , and recitation is by Saad Al-Ghamadi (the pinned default) and the{" "}
-            {RECITERS.length - 1} other editions streamed from everyayah.com. A
-            further {TANZIL_TRANSLATIONS.length}{" "}
-            translations come from{" "}
+            {RECITERS.length - 1} other editions streamed from everyayah.com. The
+            English translation (Saheeh International, {TANZIL_TRANSLATIONS.length}{" "}
+            dataset) comes from{" "}
             <a
               className="underline decoration-line underline-offset-4 hover:text-ink"
               href="https://tanzil.net/trans/"

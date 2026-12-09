@@ -200,8 +200,8 @@ for (const source of manifest.translations) {
   });
 }
 
-// The three original quranjson datasets must still be present and untouched.
-for (const language of ["en", "id", "ar"]) {
+// The quranjson datasets that are still offered must be present and untouched.
+for (const language of ["ar", "id"]) {
   if (!fs.existsSync(path.join(TRANSLATION_ROOT, language))) {
     fail(`original ${language} translation directory is missing`);
   }
@@ -218,7 +218,6 @@ const generatedDirs = fs
   .sort();
 const expectedDirs = [
   "ar",
-  "en",
   "id",
   ...integrated.map((entry) => entry.id),
 ].sort();

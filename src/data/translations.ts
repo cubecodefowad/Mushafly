@@ -23,16 +23,23 @@ export type ExcludedTranslation = {
 export const TANZIL_EXCLUDED = tanzilExcluded as unknown as ExcludedTranslation[];
 
 /**
- * Every translation copied into `public/quran/translation/`. The quranjson
- * datasets come first, then the converted Tanzil datasets.
+ * Dataset embedded in every prerendered surah page and in the search index.
+ * The other datasets are fetched only when the reader selects them.
+ */
+export const STATIC_TRANSLATION: TranslationLanguage = "en.sahih";
+
+/**
+ * Every translation copied into `public/quran/translation/`. The static
+ * English dataset comes first so it is the default; the quranjson Arabic and
+ * Indonesian datasets follow.
  */
 export const TRANSLATIONS: TranslationInfo[] = [
-  ...sourceInfo.translations,
   ...TANZIL_TRANSLATIONS,
+  ...sourceInfo.translations,
 ];
 
 export const DEFAULT_TRANSLATION: TranslationLanguage =
-  TRANSLATIONS[0]?.languageCode ?? "en";
+  TRANSLATIONS[0]?.languageCode ?? STATIC_TRANSLATION;
 
 export function isTranslationLanguage(value: unknown): value is TranslationLanguage {
   return TRANSLATIONS.some((translation) => translation.languageCode === value);

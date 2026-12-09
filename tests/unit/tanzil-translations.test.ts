@@ -23,19 +23,13 @@ function readTranslation(id: string, surah: number): TranslationFile {
 }
 
 describe("Tanzil translation datasets", () => {
-  it("registers every integrated dataset and keeps exclusions explicit", () => {
-    expect(TANZIL_TRANSLATIONS).toHaveLength(65);
-    expect(TANZIL_EXCLUDED.map((entry) => entry.id).sort()).toEqual([
-      "ku.asan",
-      "sq.mehdiu",
-    ]);
-    for (const excluded of TANZIL_EXCLUDED) {
-      expect(fs.existsSync(path.join(TRANSLATION_ROOT, excluded.id))).toBe(false);
-      expect(excluded.emptyVerses.length).toBeGreaterThan(0);
-    }
+  it("registers the one integrated dataset and keeps exclusions explicit", () => {
+    expect(TANZIL_TRANSLATIONS.map((entry) => entry.id)).toEqual(["en.sahih"]);
+    expect(TANZIL_TRANSLATIONS[0].translator).toBe("Saheeh International");
+    expect(TANZIL_EXCLUDED).toEqual([]);
   });
 
-  it("stores 114 surah files and 6,236 non-empty verses for every dataset", () => {
+  it("stores 114 surah files and 6,236 non-empty verses", () => {
     for (const translation of TANZIL_TRANSLATIONS) {
       const dir = path.join(TRANSLATION_ROOT, translation.languageCode);
       expect(fs.existsSync(dir), translation.id).toBe(true);
@@ -64,35 +58,19 @@ describe("Tanzil translation datasets", () => {
     }
   });
 
-  it("preserves sample Urdu and other source text exactly", () => {
-    expect(readTranslation("ur.junagarhi", 1).verse.verse_1).toBe(
-      "شروع کرتا ہوں اللہ تعالیٰ کے نام سے جو بڑا مہربان نہایت رحم واﻻ ہے",
-    );
-    expect(readTranslation("ur.junagarhi", 2).verse.verse_255).toBe(
-      "اللہ تعالیٰ ہی معبود برحق ہے جس کے سوا کوئی معبود نہیں جو زنده اور سب کا تھامنے واﻻ ہے، جسے نہ اونگھ آئے نہ نیند، اس کی ملکیت میں زمین اور آسمانوں کی تمام چیزیں ہیں۔ کون ہے جو اس کی اجازت کے بغیر اس کے سامنے شفاعت کرسکے، وه جانتا ہے جو ان کے سامنے ہے اور جو ان کے پیچھے ہے اور وه اس کے علم میں سے کسی چیز کا احاطہ نہیں کرسکتے مگر جتنا وه چاہے، اس کی کرسی کی وسعت نے زمین و آسمان کو گھیر رکھا ہے اور اللہ تعالیٰ ان کی حفاﻇت سے نہ تھکتا اور نہ اکتاتا ہے، وه تو بہت بلند اور بہت بڑا ہے",
-    );
-    expect(readTranslation("ur.junagarhi", 114).verse.verse_6).toBe(
-      "(خواه) وه جن میں سے ہو یا انسان میں سے",
-    );
-    expect(readTranslation("ur.maududi", 1).verse.verse_1).toBe(
-      "اللہ کے نام سے جو رحمان و رحیم ہے",
-    );
+  it("preserves the Saheeh International source text exactly", () => {
     expect(readTranslation("en.sahih", 1).verse.verse_1).toBe(
       "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
     );
-    expect(readTranslation("ar.jalalayn", 1).verse.verse_1).toBe(
-      "«بسم الله الرحمن الرحيم»",
+    expect(readTranslation("en.sahih", 1).verse.verse_7).toBe(
+      "The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.",
     );
   });
 
-  it("marks right-to-left datasets and leaves text direction to the reader", () => {
-    const rtl = new Set(["ar", "fa", "ku", "ps", "sd", "ug", "ur"]);
+  it("keeps the dataset left-to-right English", () => {
     for (const translation of TANZIL_TRANSLATIONS) {
-      const expected = rtl.has(translation.id.split(".")[0]) ? "rtl" : "ltr";
-      expect(translation.direction, translation.id).toBe(expected);
-      expect(translation.htmlLang, translation.id).toBe(
-        translation.id.split(".")[0] === "ku" ? "ckb" : translation.id.split(".")[0],
-      );
+      expect(translation.direction, translation.id).toBe("ltr");
+      expect(translation.htmlLang, translation.id).toBe("en");
     }
   });
 });

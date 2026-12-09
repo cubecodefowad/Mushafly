@@ -173,7 +173,7 @@ for (const n of SURAH_NUMBERS) {
       `${translation.languageCode} translation count mismatch at ${n}`,
     );
     // The Arabic commentary omits the unnumbered Bismillah row entirely; the
-    // English and Indonesian datasets include it. Every other key must exist.
+    // Indonesian dataset includes it. Every other key must exist.
     const omitBismillah = translation.languageCode === "ar" && hasBismillah;
     const expectedTranslationKeys = omitBismillah
       ? [...expectedArabicKeys].filter((key) => key !== "verse_0")
@@ -274,7 +274,6 @@ for (const n of SURAH_NUMBERS) {
 }
 
 check(numberedVerses === 6236, `numbered Arabic verses: ${numberedVerses}`);
-check(translationRows.en === 6348, `English translation rows: ${translationRows.en}`);
 check(translationRows.id === 6348, `Indonesian translation rows: ${translationRows.id}`);
 check(translationRows.ar === 6236, `Arabic translation rows: ${translationRows.ar}`);
 check(
@@ -345,7 +344,7 @@ if (fs.existsSync(searchPath)) {
       continue;
     }
     const arabic = readJson(publicFile(`surah/${pad3(entry.s)}.json`));
-    const english = readJson(publicFile(`translation/en/${pad3(entry.s)}.json`));
+    const english = readJson(publicFile(`translation/en.sahih/${pad3(entry.s)}.json`));
     const key = `verse_${entry.v}`;
     check(entry.a === arabic.verse[key], `search Arabic text differs from source at ${ref}`);
     check(entry.t === english.verse[key], `search translation differs from source at ${ref}`);
@@ -361,7 +360,7 @@ if (fs.existsSync(searchPath)) {
 console.log(`Pinned revision: ${lock.commit} (${lock.repository})`);
 console.log(
   `Validated ${SURAH_NUMBERS.length} surahs, ${numberedVerses} numbered verses, ` +
-    `translations en/id/ar: ${translationRows.en}/${translationRows.id}/${translationRows.ar} rows, ` +
+    `translations ar/id: ${translationRows.ar}/${translationRows.id} rows, ` +
     `${renderedSegments} tajweed segments, ${audioEntries} audio entries.`,
 );
 console.log(
